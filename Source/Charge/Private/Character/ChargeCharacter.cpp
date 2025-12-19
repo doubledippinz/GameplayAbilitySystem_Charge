@@ -54,6 +54,7 @@ void AChargeCharacter::InitAbilityActorInfo()
 			ChargeHUD->InitOverlay(ChargePlayerController, ChargePlayerState, AbilitySystemComponent, AttributeSet);
 		}
 	}
+	InitializePrimaryAttributes();
 }
 void AChargeCharacter::PossessedBy(AController* NewController)
 {

@@ -2,6 +2,7 @@
 
 
 #include "Character/ChargeCharacterBase.h"
+#include "AbilitySystemComponent.h"
 
 // Sets default values
 AChargeCharacterBase::AChargeCharacterBase()
@@ -28,5 +29,14 @@ void AChargeCharacterBase::BeginPlay()
 
 void AChargeCharacterBase::InitAbilityActorInfo()
 {
+}
+
+void AChargeCharacterBase::InitializePrimaryAttributes() const
+{
+	check(IsValid(GetAbilitySystemComponent()));
+	check(DefaultPrimaryAttributes);
+	const FGameplayEffectContextHandle ContextHandle = GetAbilitySystemComponent()->MakeEffectContext();
+	const FGameplayEffectSpecHandle SpecHandle = GetAbilitySystemComponent()->MakeOutgoingSpec(DefaultPrimaryAttributes, 1.f, ContextHandle);
+	GetAbilitySystemComponent()->ApplyGameplayEffectSpecToTarget(*SpecHandle.Data.Get(), GetAbilitySystemComponent());
 }
 
